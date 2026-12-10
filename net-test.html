@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>net test</title>
+<pre id="out">running…</pre>
+<script>
+const URL1='https://gdvzmtnnkqnehftcmdzc.supabase.co/functions/v1/customer-upload';
+const payload=JSON.stringify({slug:'prayagi-store',files:[{name:'x.pdf',size:9,mime:'application/pdf'}]});
+const out=document.getElementById('out');
+(async()=>{
+  const lines=[];
+  try{const r=await fetch(URL1,{method:'POST',headers:{'content-type':'text/plain;charset=UTF-8'},body:payload});
+    lines.push('text/plain: '+r.status+' '+(await r.text()).slice(0,80));}
+  catch(e){lines.push('text/plain ERR: '+e);}
+  try{const r=await fetch(URL1,{method:'POST',headers:{'content-type':'application/json'},body:payload});
+    lines.push('json: '+r.status);}
+  catch(e){lines.push('json ERR: '+e);}
+  out.textContent=lines.join('\n');
+})();
+</script>
